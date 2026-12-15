@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff6f7">
+  <meta name="description" content="A retailer selling 100 consoles at $249.99 would need to sell at least 148 at $169.99 to match its original revenue.">
+  <title>The $80 Nintendo 3DS Price Cut · Leah Li</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .case {max-width: 920px; padding: 40px 0 56px;}
+    .case h1 {font-size:clamp(38px,5.5vw,68px); margin:12px 0 18px;}
+    .case h2 {font-size:clamp(27px,3vw,36px); margin:0 0 16px;}
+    .case p {color:var(--body); max-width:72ch;}
+    .case p+p {margin-top:12px;}
+    .eyebrow {font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); font-weight:600;}
+    .case .lead {font-size:clamp(18px,2vw,23px); line-height:1.5;}
+    .facts {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0;}
+    .fact {background:var(--sea); padding:19px; border:1px solid var(--line);}
+    .fact strong {display:block; font:clamp(25px,3vw,35px) var(--serif); margin-bottom:4px;}
+    .fact span {color:var(--body); font-size:14px;}
+    .case section {border-top:1px solid var(--line); padding:28px 0;}
+    .case figure {margin:20px 0 14px; background:#f2f6f6; padding:clamp(15px,3vw,26px);}
+    .case figcaption {font-weight:600; margin-bottom:17px;}
+    .barrow {display:grid; grid-template-columns: minmax(0,1fr) auto; gap:4px 12px; align-items:center; margin:13px 0;}
+    .barrow span,.barrow strong {font-size:15px;}
+    .bartrack {grid-column:1/-1; background:#dce6e9; height:18px;}
+    .bar {display:block; height:100%; background:#205b7f;}
+    .bar.filtered {background:#a56855;}
+    .scale {display:flex; justify-content:space-between; font-size:12px; color:var(--body);}
+    .case table {border-collapse:collapse; width:100%; margin:20px 0; font-size:15px;}
+    .case caption {text-align:left; font-weight:600; margin-bottom:9px;}
+    .case th,.case td {padding:10px 8px; border-bottom:1px solid var(--line); text-align:right;}
+    .case th:first-child,.case td:first-child {text-align:left;}
+    .case a:not(.back) {color:var(--blue); text-decoration:underline; text-underline-offset:3px;}
+    .case .links {display:flex; flex-wrap:wrap; gap:12px 24px; margin:18px 0 0;}
+    .back {display:inline-flex; align-items:center; min-height:44px; color:var(--blue);}
+    @media(max-width:520px){.case{padding-top:24px;}.facts{grid-template-columns:1fr;gap:8px;}.fact{padding:12px 16px;}.case th,.case td{padding:8px 5px;font-size:13px;}}
+
+    .case .table-scroll {overflow-x:auto;}
+    .case .table-scroll:focus-visible {outline:3px solid var(--blue);}
+    .case .calc {background:var(--sea);padding:clamp(14px,3vw,26px);margin-top:18px;}
+    .calc-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+    .calc label {display:block;font-weight:600;font-size:14px;}
+    .calc input {width:100%;min-width:0;margin-top:5px;padding:10px;border:1px solid #718b98;border-radius:3px;background:white;color:var(--ink);font:inherit;}
+    .calc output {display:block;font-weight:600;margin:18px 0 10px;}
+    .case .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0;}
+    .case .pair figure {margin:0;min-width:0;}
+    .case .pair svg {width:100%;height:auto;}
+    @media(max-width:620px){.calc-fields,.case .pair {grid-template-columns:1fr;}}
+  </style>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap"><a class="brand" href="index.html">Leah Li</a><a href="index.html" class="back">← Portfolio</a></header>
+  <main id="main" class="wrap case" tabindex="-1">
+<p class="eyebrow">Pricing analysis · Portfolio article</p><h1>The $80 Nintendo 3DS Price Cut</h1><p class="lead">A retailer selling 100 consoles at $249.99 would need to sell at least 148 at $169.99 to match its original revenue.</p><div class="facts"><div class="fact"><strong>$80</strong><span>price decrease</span></div><div class="fact"><strong>32.0%</strong><span>approximate price decrease</span></div><div class="fact"><strong>148</strong><span>minimum new units for 100 original units</span></div></div><section aria-labelledby="question"><h2 id="question">How much extra volume is needed?</h2><p>Nintendo announced that the U.S. suggested retail price of the 3DS would fall from $249.99 to $169.99 on August 12, 2011. A 32% increase in unit sales would not fully offset a 32% decrease in price.</p></section><section aria-labelledby="calculation"><h2 id="calculation">Compare hypothetical sales</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Retailer revenue at the suggested price"><table><caption>Retailer revenue at the suggested price</caption><thead><tr><th scope="col">Units</th><th scope="col">Unit price</th><th scope="col">Revenue</th></tr></thead><tbody><tr><th scope="row">100</th><td>$249.99</td><td>$24,999.00</td></tr><tr><th scope="row">132</th><td>$169.99</td><td>$22,438.68</td></tr><tr><th scope="row">147</th><td>$169.99</td><td>$24,988.53</td></tr><tr><th scope="row">148</th><td>$169.99</td><td>$25,158.52</td></tr></tbody></table></div><p>Revenue equals price times quantity. Divide the original revenue by the new unit price and round up. At 147 units, the retailer would still be $10.47 short. At 148, it would exceed the original revenue.</p></section><section aria-labelledby="calculator"><h2 id="calculator">Try a different price</h2><div class="calc" id="price-calculator"><div class="calc-fields"><label for="oldPrice">Original price ($)<input id="oldPrice" type="number" required min="0.01" max="1000000" step="0.01" value="249.99"></label><label for="newPrice">New price ($)<input id="newPrice" type="number" required min="0.01" max="1000000" step="0.01" value="169.99"></label><label for="units">Original units<input id="units" type="number" required min="1" max="1000000" step="1" value="100"></label></div><output id="answer" aria-live="polite">Original revenue: $24,999.00. Minimum whole units: 148.</output><p>Assumes all units sell at the entered prices. The required quantity rounds up to a whole unit.</p></div></section><section aria-labelledby="takeaway"><h2 id="takeaway">Revenue is not profit</h2><p>Nintendo reported that around 185,000 systems sold in the U.S. in the 19 days following the price reduction, more than 260% above the comparable July period. This is a reported sales comparison, not an estimate of the isolated causal effect of price. A retailer must also consider product costs and contribution margin before deciding whether a discount makes sense.</p></section><section aria-labelledby="sources"><h2 id="sources">Sources and assumptions</h2><p>The prices are historical suggested retail prices; the store and its 100-unit starting point are hypothetical. The calculator is a revenue-equivalence model, not a demand forecast or a profit break-even model.</p><div class="links"><a href="https://nintendoworldreport.com/pr/27286/3ds-price-drop-to-16999-as-great-value-and-new-3d-games-come-together">Nintendo price announcement →</a><a href="https://ninwr.com/news/27735/nintendo-3ds-price-reduction-a-success-in-north-america">Nintendo sales update →</a></div></section>  </main>
+  <footer class="wrap"><span>© 2026 Leah Li</span><a href="index.html">Portfolio</a><a href="#home">Back to top ↑</a></footer>
+<script>
+(() => {const f=document.querySelector('#price-calculator'), o=document.querySelector('#answer'); const fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}); function update(){const [a,b,n]=[...f.querySelectorAll('input')]; if(!a.validity.valid||!b.validity.valid||!n.validity.valid||!a.value||!b.value||!n.value){o.textContent='Enter two valid positive prices and a positive whole number of units.';return;} const old=Math.round(Number(a.value)*100),now=Math.round(Number(b.value)*100),units=Number(n.value); if(!old||!now||!Number.isSafeInteger(units)){o.textContent='Check your inputs.';return;} const revenue=old*units,required=Math.ceil(revenue/now); o.textContent=`Original revenue: ${fmt.format(revenue/100)}. Minimum whole units at the new price: ${required.toLocaleString('en-US')}. Change in units: ${(required-units).toLocaleString('en-US')}. Revenue at that quantity: ${fmt.format(required*now/100)}.`;} f.addEventListener('input',update);update();})();
+</script>
+</body>
+</html>

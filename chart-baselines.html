@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff6f7">
+  <meta name="description" content="The online share of U.S. retail sales rose from 16.1% to 16.4%. Changing the chart baseline makes the same increase look much larger.">
+  <title>A Bar Four Times as Tall · Leah Li</title>
+  <link rel="stylesheet" href="site.css">
+  <style>
+    .case {max-width: 920px; padding: 40px 0 56px;}
+    .case h1 {font-size:clamp(38px,5.5vw,68px); margin:12px 0 18px;}
+    .case h2 {font-size:clamp(27px,3vw,36px); margin:0 0 16px;}
+    .case p {color:var(--body); max-width:72ch;}
+    .case p+p {margin-top:12px;}
+    .eyebrow {font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); font-weight:600;}
+    .case .lead {font-size:clamp(18px,2vw,23px); line-height:1.5;}
+    .facts {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0;}
+    .fact {background:var(--sea); padding:19px; border:1px solid var(--line);}
+    .fact strong {display:block; font:clamp(25px,3vw,35px) var(--serif); margin-bottom:4px;}
+    .fact span {color:var(--body); font-size:14px;}
+    .case section {border-top:1px solid var(--line); padding:28px 0;}
+    .case figure {margin:20px 0 14px; background:#f2f6f6; padding:clamp(15px,3vw,26px);}
+    .case figcaption {font-weight:600; margin-bottom:17px;}
+    .barrow {display:grid; grid-template-columns: minmax(0,1fr) auto; gap:4px 12px; align-items:center; margin:13px 0;}
+    .barrow span,.barrow strong {font-size:15px;}
+    .bartrack {grid-column:1/-1; background:#dce6e9; height:18px;}
+    .bar {display:block; height:100%; background:#205b7f;}
+    .bar.filtered {background:#a56855;}
+    .scale {display:flex; justify-content:space-between; font-size:12px; color:var(--body);}
+    .case table {border-collapse:collapse; width:100%; margin:20px 0; font-size:15px;}
+    .case caption {text-align:left; font-weight:600; margin-bottom:9px;}
+    .case th,.case td {padding:10px 8px; border-bottom:1px solid var(--line); text-align:right;}
+    .case th:first-child,.case td:first-child {text-align:left;}
+    .case a:not(.back) {color:var(--blue); text-decoration:underline; text-underline-offset:3px;}
+    .case .links {display:flex; flex-wrap:wrap; gap:12px 24px; margin:18px 0 0;}
+    .back {display:inline-flex; align-items:center; min-height:44px; color:var(--blue);}
+    @media(max-width:520px){.case{padding-top:24px;}.facts{grid-template-columns:1fr;gap:8px;}.fact{padding:12px 16px;}.case th,.case td{padding:8px 5px;font-size:13px;}}
+
+    .case .table-scroll {overflow-x:auto;}
+    .case .table-scroll:focus-visible {outline:3px solid var(--blue);}
+    .case .calc {background:var(--sea);padding:clamp(14px,3vw,26px);margin-top:18px;}
+    .calc-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+    .calc label {display:block;font-weight:600;font-size:14px;}
+    .calc input {width:100%;min-width:0;margin-top:5px;padding:10px;border:1px solid #718b98;border-radius:3px;background:white;color:var(--ink);font:inherit;}
+    .calc output {display:block;font-weight:600;margin:18px 0 10px;}
+    .case .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0;}
+    .case .pair figure {margin:0;min-width:0;}
+    .case .pair svg {width:100%;height:auto;}
+    @media(max-width:620px){.calc-fields,.case .pair {grid-template-columns:1fr;}}
+  </style>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast wrap"><a class="brand" href="index.html">Leah Li</a><a href="index.html" class="back">← Portfolio</a></header>
+  <main id="main" class="wrap case" tabindex="-1">
+<p class="eyebrow">Data visualization · Portfolio article</p><h1>A Bar Four Times as Tall</h1><p class="lead">The online share of U.S. retail sales rose from 16.1% to 16.4%. Changing the chart baseline makes the same increase look much larger.</p><div class="facts"><div class="fact"><strong>16.1%</strong><span>2024 annual online share</span></div><div class="fact"><strong>16.4%</strong><span>2025 annual online share</span></div><div class="fact"><strong>+0.3 pp</strong><span>change in share</span></div></div><section aria-labelledby="comparison"><h2 id="comparison">Same data, two visual impressions</h2><p>These two bar charts show the same annual estimates, with the same upper bound. Only the lower bound of the vertical axis changes.</p><div class="pair"><figure><figcaption>Axis starts at 16%</figcaption><svg viewBox="0 0 300 225" role="img" aria-label="2024: 16.1 percent; 2025: 16.4 percent. Axis starts at 16 percent." fill="#15354c" font-family="Arial,sans-serif"><line x1="58" x2="280" y1="190.00" y2="190.00" stroke="#a5b8c1"/><text x="52" y="194.00" text-anchor="end" font-size="12">16%</text><line x1="58" x2="280" y1="112.50" y2="112.50" stroke="#a5b8c1"/><text x="52" y="116.50" text-anchor="end" font-size="12">16.4%</text><line x1="58" x2="280" y1="35.00" y2="35.00" stroke="#a5b8c1"/><text x="52" y="39.00" text-anchor="end" font-size="12">16.8%</text><rect x="89" y="170.62" width="52" height="19.38" fill="#205b7f"/><text x="115" y="163.62" text-anchor="middle" font-size="13" font-weight="bold">16.1%</text><text x="115" y="213" text-anchor="middle" font-size="13">2024</text><rect x="194" y="112.50" width="52" height="77.50" fill="#205b7f"/><text x="220" y="105.50" text-anchor="middle" font-size="13" font-weight="bold">16.4%</text><text x="220" y="213" text-anchor="middle" font-size="13">2025</text></svg></figure><figure><figcaption>Axis starts at 0%</figcaption><svg viewBox="0 0 300 225" role="img" aria-label="2024: 16.1 percent; 2025: 16.4 percent. Axis starts at 0 percent." fill="#15354c" font-family="Arial,sans-serif"><line x1="58" x2="280" y1="190.00" y2="190.00" stroke="#a5b8c1"/><text x="52" y="194.00" text-anchor="end" font-size="12">0%</text><line x1="58" x2="280" y1="112.50" y2="112.50" stroke="#a5b8c1"/><text x="52" y="116.50" text-anchor="end" font-size="12">8.4%</text><line x1="58" x2="280" y1="35.00" y2="35.00" stroke="#a5b8c1"/><text x="52" y="39.00" text-anchor="end" font-size="12">16.8%</text><rect x="89" y="41.46" width="52" height="148.54" fill="#205b7f"/><text x="115" y="34.46" text-anchor="middle" font-size="13" font-weight="bold">16.1%</text><text x="115" y="213" text-anchor="middle" font-size="13">2024</text><rect x="194" y="38.69" width="52" height="151.31" fill="#205b7f"/><text x="220" y="31.69" text-anchor="middle" font-size="13" font-weight="bold">16.4%</text><text x="220" y="213" text-anchor="middle" font-size="13">2025</text></svg></figure></div><p>With the axis beginning at 16%, the visible heights are 0.1 and 0.4 percentage points: a four-to-one ratio. Starting at zero shows that the two actual percentages are close. The share itself did not quadruple.</p></section><section aria-labelledby="interpretation"><h2 id="interpretation">How I would present the result</h2><p>I would use the zero-based bars for a magnitude comparison and state the 0.3-percentage-point change in the headline. If the purpose is to highlight subtle changes over time, a clearly labeled dot or line chart can be useful without implying that truncated bar lengths represent the full values.</p></section><section aria-labelledby="sources"><h2 id="sources">Data and limitations</h2><p>Source: U.S. Census Bureau, Quarterly Retail E-Commerce Sales, fourth quarter 2025 release dated March 10, 2026, page 1. The values are annual estimates from that release, not quarterly values. They may be revised in later releases. The two charts demonstrate presentation choices, not statistical significance.</p><div class="links"><a href="https://www2.census.gov/retail/releases/historical/ecomm/25q4.pdf">Original Census release (PDF) →</a></div></section>  </main>
+  <footer class="wrap"><span>© 2026 Leah Li</span><a href="index.html">Portfolio</a><a href="#home">Back to top ↑</a></footer>
+
+</body>
+</html>
