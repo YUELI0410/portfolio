@@ -1,65 +1,48 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eff6f7">
-  <meta name="description" content="A hotel market comparison from Leah Li’s BDI 513 team project.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="I compared hotel rates and occupancy on match nights and surrounding dates. Revenue per available room grew 16.8 percentage points faster on match nights.">
   <title>Hotels and the 2026 World Cup · Leah Li</title>
   <link rel="stylesheet" href="site.css">
-  <style>
-    .case {max-width: 920px; padding: 40px 0 56px;}
-    .case h1 {font-size:clamp(38px,5.5vw,68px); margin:12px 0 18px;}
-    .case h2 {font-size:clamp(27px,3vw,36px); margin:0 0 16px;}
-    .case p {color:var(--body); max-width:72ch;}
-    .case p+p {margin-top:12px;}
-    .eyebrow {font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); font-weight:600;}
-    .case .lead {font-size:clamp(18px,2vw,23px); line-height:1.5;}
-    .facts {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0;}
-    .fact {background:var(--sea); padding:19px; border:1px solid var(--line);}
-    .fact strong {display:block; font:clamp(25px,3vw,35px) var(--serif); margin-bottom:4px;}
-    .fact span {color:var(--body); font-size:14px;}
-    .case section {border-top:1px solid var(--line); padding:28px 0;}
-    .case figure {margin:20px 0 14px; background:#f2f6f6; padding:clamp(15px,3vw,26px);}
-    .case figcaption {font-weight:600; margin-bottom:17px;}
-    .barrow {display:grid; grid-template-columns: minmax(0,1fr) auto; gap:4px 12px; align-items:center; margin:13px 0;}
-    .barrow span,.barrow strong {font-size:15px;}
-    .bartrack {grid-column:1/-1; background:#dce6e9; height:18px;}
-    .bar {display:block; height:100%; background:#205b7f;}
-    .bar.filtered {background:#a56855;}
-    .scale {display:flex; justify-content:space-between; font-size:12px; color:var(--body);}
-    .case table {border-collapse:collapse; width:100%; margin:20px 0; font-size:15px;}
-    .case caption {text-align:left; font-weight:600; margin-bottom:9px;}
-    .case th,.case td {padding:10px 8px; border-bottom:1px solid var(--line); text-align:right;}
-    .case th:first-child,.case td:first-child {text-align:left;}
-    .case a:not(.back) {color:var(--blue); text-decoration:underline; text-underline-offset:3px;}
-    .case .links {display:flex; flex-wrap:wrap; gap:12px 24px; margin:18px 0 0;}
-    .back {display:inline-flex; align-items:center; min-height:44px; color:var(--blue);}
-    @media(max-width:520px){.case{padding-top:24px;}.facts{grid-template-columns:1fr;gap:8px;}.fact{padding:12px 16px;}.case th,.case td{padding:8px 5px;font-size:13px;}}
-  
-    .case .chart-note {font-size:13px;margin-top:12px;}
-    .case .group-label {font-weight:600;margin-top:18px;}
-    .case .group-label:first-of-type {margin-top:0;}
-    .case .negative {background:#a56855;}
-    .case .diverging {position:relative;grid-column:1/-1;height:18px;background:#dce6e9;}
-    .case .diverging:after {content:"";position:absolute;left:20%;top:0;bottom:0;border-left:1px solid var(--ink);}
-    .case .diverging .bar {position:absolute;top:0;bottom:0;}
-    .case .table-wrap {overflow-x:auto;}
-    .case table {font-variant-numeric:tabular-nums;}
-    .case .source-list {padding-left:20px;color:var(--body);}
-    .case .source-list li+li {margin-top:8px;}
-</style>
+  <link rel="stylesheet" href="case.css">
+  <script src="analysis.js" defer></script>
 </head>
-<body id="home">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast wrap"><a class="brand" href="index.html">Leah Li</a><a href="index.html" class="back">← Portfolio</a></header>
-  <main id="main" class="wrap case" tabindex="-1">
-<p class="eyebrow">Data storytelling · Team project</p>
+<body class="reader">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="topline"><a href="index.html" class="signature">Leah Li</a>
+<a href="index.html#projects">← All projects</a></header>
+<main id="main" tabindex="-1">
+<article>
+<p class="tag">BDI 513 · Team Two Cubed</p>
 <h1>Hotels and the 2026 World Cup</h1>
-<p class="lead">U.S. host markets earned 18.7% more revenue per available room than a year earlier during the first 17 days of the tournament, despite selling fewer room nights.</p>
-<div class="facts"><div class="fact"><strong>+18.7%</strong><span>host-market RevPAR growth</span></div><div class="fact"><strong>−1.1%</strong><span>host-market room nights sold</span></div><div class="fact"><strong>10.8 pp</strong><span>RevPAR growth gap vs. other markets</span></div></div>
-<section aria-labelledby="role"><h2 id="role">My role and approach</h2><p>In BDI 513, Team Two Cubed studied whether the World Cup delivered the expected business benefits across hotels, broadcasting and transportation. I was responsible for the hotel section.</p><p>I compared the same dates in 2026 and 2025 using CoStar / STR data, and separately reviewed the HVS market-specific analysis. I organized the evidence in an Excel workbook and a Mathematica notebook, checked the calculations and revised the presentation to make the two benchmarks explicit.</p></section><section aria-labelledby="findings"><h2 id="findings">Higher revenue, fewer nights</h2><p>RevPAR is room revenue divided by available room nights, including unsold rooms. The 10.8-percentage-point growth gap comes from 18.7% minus 7.9%. The room-night growth gap is −3.4 percentage points.</p><figure><figcaption>Year-over-year change in U.S. hotel performance</figcaption><p class="group-label">RevPAR</p><div class="barrow"><span>Host markets</span><strong>+18.7%</strong><div class="diverging" aria-hidden="true"><span class="bar " style="left:20.0000%;width:74.8000%"></span></div></div><div class="barrow"><span>Other U.S. markets</span><strong>+7.9%</strong><div class="diverging" aria-hidden="true"><span class="bar filtered" style="left:20.0000%;width:31.6000%"></span></div></div><p class="group-label">Room nights sold</p><div class="barrow"><span>Host markets</span><strong>-1.1%</strong><div class="diverging" aria-hidden="true"><span class="bar " style="left:15.6000%;width:4.4000%"></span></div></div><div class="barrow"><span>Other U.S. markets</span><strong>+2.3%</strong><div class="diverging" aria-hidden="true"><span class="bar filtered" style="left:20.0000%;width:9.2000%"></span></div></div><p class="chart-note">All four bars use the same scale, from −5% to +20%, with the vertical line marking zero. June 11–27, 2026 vs. the comparable 2025 period. Source: CoStar / STR.</p></figure><p>The two metrics suggest that higher room rates played an important role, rather than simply more nights sold.</p></section><section aria-labelledby="matchdays"><h2 id="matchdays">A closer look at match days</h2><p>HVS compared actual results with an estimated no-event baseline for each market. The observation windows ran from three days before the first match to three days after the last match, and the baseline adjusted 2025 performance using January–May trends.</p><div class="table-wrap"><table><caption>HVS results vs. its estimated no-event baseline</caption><thead><tr><th scope="col">Measure</th><th scope="col">Number of host markets</th></tr></thead><tbody><tr><th scope="row">Higher RevPAR</th><td>11 of 11</td></tr><tr><th scope="row">Higher average room rates</th><td>11 of 11</td></tr><tr><th scope="row">Lower occupancy</th><td>7 of 11</td></tr></tbody></table></div><p>The results reinforce the price-led interpretation. For hotel managers, a higher room rate may help offset softer occupancy, but the revenue figures alone do not show how much profit remained after operating costs.</p></section><section aria-labelledby="source"><h2 id="source">Data and limitations</h2><p>These are two different comparisons, not a single causal estimate. The CoStar gap is descriptive, and non-host markets may receive displaced travelers. HVS uses an estimated baseline and proprietary underlying data. Room nights sold and occupancy are different measures. The results cannot establish a nationwide net benefit or hotel profits.</p><ul class="source-list"><li><a href="https://www.costar.com/article/1466462996/world-cup-fuels-record-us-hotel-rates-as-demand-shifts-beyond-host-cities">CoStar / STR: U.S. hotel results, June 11–27, 2026</a> (July 2, 2026).</li><li><a href="https://www.hvs.com/article/10529-How-the-2026-FIFA-World-Cup-Changed-US-Hotel-Markets">HVS: How the 2026 FIFA World Cup Changed US Hotel Markets</a> (August 6, 2026).</li></ul></section>
+<p class="lead">In U.S. host markets, revenue per available room grew 25.8% on match days and 9.0% on surrounding days. Higher rates accounted for most of the gain on match days.</p>
+<p class="role"><strong>My role</strong> &nbsp;I handled the hotel analysis and slides for our team’s study of hotels, broadcasting and transportation. I compared CoStar’s year-over-year results with HVS’s estimates of what hotels would have earned without the tournament.</p>
+
+<section class="plate">
+<h2>Room revenue grew faster in host markets</h2>
+<p class="sub">U.S. year-over-year growth, June 11–27, 2026 · CoStar / STR</p>
+<div class="bars"><h3>Revenue per available room (RevPAR)</h3><div class="bar"><span>Host markets</span><span class="track axis" aria-hidden="true"><i class="" style="left:20.00000%;width:74.80000%"></i></span><b>+18.7%</b></div><div class="bar"><span>Other markets</span><span class="track axis" aria-hidden="true"><i class="" style="left:20.00000%;width:31.60000%"></i></span><b>+7.9%</b></div>
+<h3>Room nights sold</h3><div class="bar"><span>Host markets</span><span class="track axis" aria-hidden="true"><i class="warm" style="left:15.60000%;width:4.40000%"></i></span><b>−1.1%</b></div><div class="bar"><span>Other markets</span><span class="track axis" aria-hidden="true"><i class="" style="left:20.00000%;width:9.20000%"></i></span><b>+2.3%</b></div></div>
+<p class="sub">The vertical tick marks zero on a shared scale from −5% to +20%.</p>
+<p class="remark">Host markets led by <strong>10.8 percentage points</strong> in RevPAR growth but trailed by <strong>3.4 points</strong> in room nights sold. RevPAR divides room revenue by every available room night, including unsold ones.</p>
+</section>
+<section><h2>Pricing between matches</h2>
+<p>I’d set a separate rate for nights between matches. Occupancy held steady on match days even as the average daily rate climbed 25.9%. On surrounding days, occupancy fell despite a smaller rate increase.</p>
+<table class="labelwide"><thead><tr><th scope="col">Change vs. 2025</th><th scope="col">Match days</th><th scope="col">Surrounding days</th></tr></thead><tbody><tr><th scope="row">Average daily rate</th><td>+25.9%</td><td>+13.7%</td></tr><tr><th scope="row">Occupancy</th><td>Nearly flat</td><td>−3.1 pp</td></tr><tr><th scope="row">RevPAR</th><td>+25.8%</td><td>+9.0%</td></tr></tbody></table>
+<p>That leaves a <strong>16.8-point difference</strong> in RevPAR growth. Before extending a match-night premium, I’d check bookings at the same lead time and see how many group reservations were still unconfirmed. I’d also track cancellations as the match approached.</p>
+</section>
+<section><h2>A second benchmark for hotel demand</h2>
+<p>Other U.S. cities make an imperfect comparison. Visitors avoiding a host city might stay elsewhere, affecting both sides of the comparison.</p>
+<p>HVS estimated a separate baseline for each host market using its January–May trend and the corresponding weeks in 2025. Each window ran from three days before the first local match through three days after the last. All 11 U.S. markets beat that baseline on RevPAR, even though seven fell short on occupancy.</p>
+<p>The two comparisons point to the same pricing pattern. Neither measures the extra profit after staffing, commissions and other expenses.</p>
+<details><summary>Why company estimates tell a smaller story</summary><p>A short local surge gets diluted across an entire company’s locations and reporting period. I kept management estimates of the World Cup contribution to RevPAR growth separate by geography and period.</p><table class=""><thead><tr><th scope="col">Company</th><th scope="col">Period and scope</th><th scope="col">Estimated lift</th></tr></thead><tbody><tr><th scope="row">Marriott</th><td>2026 worldwide outlook</td><td>About 45 bp</td></tr><tr><th scope="row">Hyatt</th><td>Q2 U.S.</td><td>About 70 bp</td></tr><tr><th scope="row">Hyatt</th><td>Q3 U.S.</td><td>About 50 bp</td></tr></tbody></table><p>One basis point (bp) is 0.01 percentage points. Marriott lifted its projected contribution from 30–35 bp to about 45 bp. Averaging that full-year forecast with Hyatt’s U.S. quarterly estimates would mix periods and markets.</p></details>
+</section>
+<section class="refs"><h2>Sources and notes</h2><ul><li><a href="https://www.costar.com/article/1466462996/world-cup-fuels-record-us-hotel-rates-as-demand-shifts-beyond-host-cities">CoStar / STR · U.S. hotel performance</a> — reported growth and the split by match day. Percentage-point gaps are differences between the published rates.</li><li><a href="https://www.hvs.com/article/10529-How-the-2026-FIFA-World-Cup-Changed-US-Hotel-Markets">HVS · 11 U.S. host markets</a> — modeled comparison using market-specific boundaries and tournament windows.</li><li>Management commentary in the 2026 earnings calls for <a href="https://stockanalysis.com/stocks/mar/transcripts/661378-q2-2026/">Marriott Q2</a>, <a href="https://stockanalysis.com/stocks/h/transcripts/658009-q2-2026/">Hyatt Q2</a> and <a href="https://stockanalysis.com/stocks/h/transcripts/719931-q3-2026/">Hyatt Q3</a>.</li></ul></section>
+</article>
 </main>
-  <footer class="wrap"><span>© 2026 Leah Li</span><a href="index.html">Portfolio</a><a href="#home">Back to top ↑</a></footer>
-</body>
-</html>
+<nav class="endline" aria-label="Continue reading"><a href="index.html#projects">← All projects</a><a href="data-center.html">Data Center Site Selection →</a></nav>
+</div>
+</body></html>

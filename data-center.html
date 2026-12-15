@@ -1,65 +1,61 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eff6f7">
-  <meta name="description" content="A public-data example of power reliability analysis inspired by Leah Li’s BADM 554 team project.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="I validated joins across 50 states and tested how counting major outages changes the reliability comparison between Indiana and Ohio.">
   <title>Data Center Site Selection · Leah Li</title>
   <link rel="stylesheet" href="site.css">
-  <style>
-    .case {max-width: 920px; padding: 40px 0 56px;}
-    .case h1 {font-size:clamp(38px,5.5vw,68px); margin:12px 0 18px;}
-    .case h2 {font-size:clamp(27px,3vw,36px); margin:0 0 16px;}
-    .case p {color:var(--body); max-width:72ch;}
-    .case p+p {margin-top:12px;}
-    .eyebrow {font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); font-weight:600;}
-    .case .lead {font-size:clamp(18px,2vw,23px); line-height:1.5;}
-    .facts {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0;}
-    .fact {background:var(--sea); padding:19px; border:1px solid var(--line);}
-    .fact strong {display:block; font:clamp(25px,3vw,35px) var(--serif); margin-bottom:4px;}
-    .fact span {color:var(--body); font-size:14px;}
-    .case section {border-top:1px solid var(--line); padding:28px 0;}
-    .case figure {margin:20px 0 14px; background:#f2f6f6; padding:clamp(15px,3vw,26px);}
-    .case figcaption {font-weight:600; margin-bottom:17px;}
-    .barrow {display:grid; grid-template-columns: minmax(0,1fr) auto; gap:4px 12px; align-items:center; margin:13px 0;}
-    .barrow span,.barrow strong {font-size:15px;}
-    .bartrack {grid-column:1/-1; background:#dce6e9; height:18px;}
-    .bar {display:block; height:100%; background:#205b7f;}
-    .bar.filtered {background:#a56855;}
-    .scale {display:flex; justify-content:space-between; font-size:12px; color:var(--body);}
-    .case table {border-collapse:collapse; width:100%; margin:20px 0; font-size:15px;}
-    .case caption {text-align:left; font-weight:600; margin-bottom:9px;}
-    .case th,.case td {padding:10px 8px; border-bottom:1px solid var(--line); text-align:right;}
-    .case th:first-child,.case td:first-child {text-align:left;}
-    .case a:not(.back) {color:var(--blue); text-decoration:underline; text-underline-offset:3px;}
-    .case .links {display:flex; flex-wrap:wrap; gap:12px 24px; margin:18px 0 0;}
-    .back {display:inline-flex; align-items:center; min-height:44px; color:var(--blue);}
-    @media(max-width:520px){.case{padding-top:24px;}.facts{grid-template-columns:1fr;gap:8px;}.fact{padding:12px 16px;}.case th,.case td{padding:8px 5px;font-size:13px;}}
-  
-    .case .chart-note {font-size:13px;margin-top:12px;}
-    .case .group-label {font-weight:600;margin-top:18px;}
-    .case .group-label:first-of-type {margin-top:0;}
-    .case .negative {background:#a56855;}
-    .case .diverging {position:relative;grid-column:1/-1;height:18px;background:#dce6e9;}
-    .case .diverging:after {content:"";position:absolute;left:20%;top:0;bottom:0;border-left:1px solid var(--ink);}
-    .case .diverging .bar {position:absolute;top:0;bottom:0;}
-    .case .table-wrap {overflow-x:auto;}
-    .case table {font-variant-numeric:tabular-nums;}
-    .case .source-list {padding-left:20px;color:var(--body);}
-    .case .source-list li+li {margin-top:8px;}
-</style>
+  <link rel="stylesheet" href="case.css">
+  <script src="analysis.js" defer></script>
 </head>
-<body id="home">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast wrap"><a class="brand" href="index.html">Leah Li</a><a href="index.html" class="back">← Portfolio</a></header>
-  <main id="main" class="wrap case" tabindex="-1">
-<p class="eyebrow">Data integration · Team project</p>
+<body class="reader">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="topline"><a href="index.html" class="signature">Leah Li</a>
+<a href="index.html#projects">← All projects</a></header>
+<main id="main" tabindex="-1">
+<article>
+<p class="tag">BADM 554 · Team 06</p>
 <h1>Data Center Site Selection</h1>
-<p class="lead">Indiana and Ohio switched positions on annual power reliability between 2023 and 2024. A single year can give a misleading picture of a potential site.</p>
-<div class="facts"><div class="fact"><strong>50</strong><span>states in the team’s state-level table</span></div><div class="fact"><strong>4</strong><span>stability dimensions</span></div><div class="fact"><strong>54.45</strong><span>minute difference in the two-year average</span></div></div>
-<section aria-labelledby="role"><h2 id="role">My role and approach</h2><p>In BADM 554, our team compared factors relevant to potential data center locations. I worked on the state-level stability component, which covered electricity prices, power reliability, network interconnection and natural hazards.</p><p>I standardized state identifiers and used Python, pandas and DuckDB to check for duplicate keys and missing states. The integrated state-level table had one row for each of the 50 states. For this portfolio, I use a separate illustration based entirely on public EIA figures, rather than publishing the team’s original deliverables.</p></section><section aria-labelledby="findings"><h2 id="findings">Why I would check more than one year</h2><p>The System Average Interruption Duration Index (SAIDI) measures average annual sustained power interruption duration per customer. I selected two adjacent states and compared the same published measure for 2023 and 2024, including major event days.</p><figure><figcaption>Annual interruption minutes per customer, including major events</figcaption><p class="group-label">Indiana</p><div class="barrow"><span>2023</span><strong>455.4</strong><div class="bartrack" aria-hidden="true"><span class="bar " style="width:75.9000%"></span></div></div><div class="barrow"><span>2024</span><strong>312.4</strong><div class="bartrack" aria-hidden="true"><span class="bar filtered" style="width:52.0667%"></span></div></div><p class="group-label">Ohio</p><div class="barrow"><span>2023</span><strong>366.2</strong><div class="bartrack" aria-hidden="true"><span class="bar " style="width:61.0333%"></span></div></div><div class="barrow"><span>2024</span><strong>510.5</strong><div class="bartrack" aria-hidden="true"><span class="bar filtered" style="width:85.0833%"></span></div></div><div class="scale" aria-hidden="true"><span>0</span><span>300</span><span>600 min.</span></div><p class="chart-note">Lower values indicate shorter average interruption duration. Source: U.S. EIA, Table 11.4, Any Method, All Events.</p></figure><div class="table-wrap"><table><caption>Public SAIDI values (minutes per customer per year)</caption><thead><tr><th scope="col">State</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2-year mean</th></tr></thead><tbody><tr><th scope="row">Indiana</th><td>455.4</td><td>312.4</td><td>383.90</td></tr><tr><th scope="row">Ohio</th><td>366.2</td><td>510.5</td><td>438.35</td></tr></tbody></table></div><p>Ohio had 89.2 fewer interruption minutes in 2023, but Indiana had 198.1 fewer in 2024. The simple two-year mean favors Indiana by 54.45 minutes. These figures show why a single-year comparison can be unstable.</p></section><section aria-labelledby="business"><h2 id="business">Implications for a site decision</h2><p>I would use state-level reliability as an initial screening measure, then request local utility and site-specific reliability information. State averages can hide differences between individual service territories, and interruption duration alone cannot determine where to locate a data center.</p></section><section aria-labelledby="source"><h2 id="source">Data and limitations</h2><p>The illustration uses the 2023 and 2024 columns of EIA’s Table 11.4, Any Method, All Events. The two-year figures are unweighted arithmetic means of the annual state values, not a pooled customer-level estimate or a complete site ranking. The team’s confidential files, internal results and rankings are not reproduced here.</p><div class="links"><a href="https://www.eia.gov/electricity/annual/table.php?t=epa_11_04.html">U.S. EIA Electric Power Annual, Table 11.4 →</a></div></section>
+<p class="lead">Indiana averaged 54.45 fewer outage minutes per customer than Ohio in 2023 and 2024. Excluding major event days narrowed the gap to 14.25 minutes.</p>
+<p class="role"><strong>My role</strong> &nbsp;I worked on the stability measures for our team’s site selection project. I used pandas and DuckDB to standardize state codes and check joins across electricity prices, outages, network connections and natural hazards. The two-state comparison is a separate analysis using public data.</p>
+
+<section><h2>What I checked before comparing locations</h2>
+<p>A duplicate state can cancel out a missing one in a row count. I standardized the two-digit FIPS codes, checked that each state appeared once in the state summaries and compared the keys against all 50 expected states. This also kept a missing reliability value from looking like zero downtime.</p>
+<p>The final table contained 50 unique state codes, one per state. In a four-factor comparison, even equally weighted measures need a common direction. More network connections help a site, while more downtime hurts it.</p>
+<details><summary>See a SQL example of the coverage check</summary><p>After checking that keys are unique and non-null, a full outer join flags missing and unexpected states in one pass. This example uses simplified table names for a single year.</p><pre><code>SELECT COALESCE(s.fips, r.fips) AS state_key,
+       CASE
+         WHEN s.fips IS NULL THEN &#x27;unexpected state&#x27;
+         WHEN r.fips IS NULL THEN &#x27;missing state&#x27;
+         WHEN r.saidi IS NULL THEN &#x27;missing metric&#x27;
+       END AS issue
+FROM expected_states AS s
+FULL OUTER JOIN reliability AS r
+  ON s.fips = r.fips
+WHERE s.fips IS NULL
+   OR r.fips IS NULL
+   OR r.saidi IS NULL</code></pre><p>Each returned row needs investigation. An inner join alone would hide unmatched keys.</p></details>
+<details><summary>How I would check a four-factor score</summary><p>For a higher-is-better measure, I’d calculate (value − minimum) ÷ (maximum − minimum). For a cost such as downtime, I’d reverse the numerator to maximum − value. A state at the low end of both cost and downtime would then get high scores on both.</p><p>Before averaging the four dimensions at 25% each, I’d flag missing inputs and any column with no variation. A constant column has no spread to divide by. I’d also check whether a short list changes when an extreme value sets the scale for all 50 states.</p></details>
+</section>
+<section class="plate"><h2>Which state has fewer outage minutes?</h2>
+<p class="sub">The EIA reports sustained interruption minutes per customer each year (SAIDI). The comparison starts with equal weights. Try changing the year weights or excluding major event days.</p>
+<div class="controls"><label>Outage definition<select id="events"><option value="all">Include major event days</option><option value="ordinary">Exclude major event days</option></select></label>
+<label for="weight">2023 weight <output id="w23" for="weight">50%</output> · 2024 weight <output id="w24" for="weight">50%</output><input id="weight" type="range" min="0" max="100" value="50" step="1"></label></div>
+<div class="bars"><div class="bar"><span>Indiana</span><span class="track" aria-hidden="true"><i class="" style="left:0.00000%;width:69.80000%" id="indBar"></i></span><b id="ind">383.90</b></div><div class="bar"><span>Ohio</span><span class="track" aria-hidden="true"><i class="warm" style="left:0.00000%;width:79.70000%" id="ohBar"></i></span><b id="oh">438.35</b></div></div>
+<p class="sub">Weighted minutes per customer · fixed scale of 0 to 550 minutes</p>
+<p id="decision" class="remark" aria-live="polite">Indiana averages 54.45 fewer minutes per customer.</p>
+<button type="button" class="reset" id="resetPower">Reset comparison</button>
+</section>
+<section><h2>The choice that changes the answer</h2>
+<table class="labelwide"><caption>Published annual minutes per customer · EIA, Any Method</caption><thead><tr><th scope="col">State</th><th scope="col">2023</th><th scope="col">2024</th></tr></thead><tbody><tr><th scope="row">Indiana · all days</th><td>455.4</td><td>312.4</td></tr><tr><th scope="row">Ohio · all days</th><td>366.2</td><td>510.5</td></tr><tr><th scope="row">Indiana · excluding major events</th><td>110.3</td><td>121.4</td></tr><tr><th scope="row">Ohio · excluding major events</th><td>127.0</td><td>133.2</td></tr></tbody></table>
+<p>With major events included, Ohio has the lower figure in 2023 and Indiana in 2024. Indiana leads by 54.45 minutes at equal weights. Increase the 2023 weight to 69% and Ohio pulls ahead, by just 0.14 minutes.</p>
+<p>Exclude major event days and Indiana leads in both years. At equal weights the gap shrinks to <strong>14.25 minutes</strong>. I’d ask the local utilities for site-level outage histories and backup options before treating the state averages as a reason to choose a facility.</p>
+<details><summary>Calculate the crossover point</summary><p>Let <em>w</em> be the share of weight on 2023. The difference in minutes, Indiana minus Ohio, is 89.2<em>w</em> − 198.1(1 − <em>w</em>). Setting it to zero gives 198.1 ÷ 287.3, or about 68.95%. The slider uses whole percentages. The year weights are a sensitivity test for this example.</p></details>
+</section>
+<section class="refs"><h2>Sources and notes</h2><ul><li><a href="https://www.eia.gov/electricity/annual/table.php?t=epa_11_04.html">U.S. EIA · Electric Power Annual, Table 11.4</a> — 2023 and 2024 SAIDI for Indiana and Ohio. Both series use the “Any Method” reporting group.</li><li>The original project was a team effort. This public illustration uses only the EIA observations above. It does not reproduce the team’s composite ranking.</li></ul></section>
+</article>
 </main>
-  <footer class="wrap"><span>© 2026 Leah Li</span><a href="index.html">Portfolio</a><a href="#home">Back to top ↑</a></footer>
-</body>
-</html>
+<nav class="endline" aria-label="Continue reading"><a href="index.html#projects">← All projects</a><a href="data-quality.html">Seven Rows, One Invoice →</a></nav>
+</div>
+</body></html>

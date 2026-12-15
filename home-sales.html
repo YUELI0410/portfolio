@@ -1,75 +1,49 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eff6f7">
-  <meta name="description" content="Leah Li’s college-town home sales analysis: how price filters affect city rankings.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="I recalculated average prices for 18 college towns using 35,442 sales. In Athens, one sale changed the city’s rank by two places.">
   <title>College Town Home Sales · Leah Li</title>
   <link rel="stylesheet" href="site.css">
-  <style>
-    .case {max-width: 920px; padding: 40px 0 56px;}
-    .case h1 {font-size:clamp(38px,5.5vw,68px); margin:12px 0 18px;}
-    .case h2 {font-size:clamp(27px,3vw,36px); margin:0 0 16px;}
-    .case p {color:var(--body); max-width:72ch;}
-    .case p+p {margin-top:12px;}
-    .eyebrow {font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--blue); font-weight:600;}
-    .case .lead {font-size:clamp(18px,2vw,23px); line-height:1.5;}
-    .facts {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:28px 0;}
-    .fact {background:var(--sea); padding:19px; border:1px solid var(--line);}
-    .fact strong {display:block; font:clamp(25px,3vw,35px) var(--serif); margin-bottom:4px;}
-    .fact span {color:var(--body); font-size:14px;}
-    .case section {border-top:1px solid var(--line); padding:28px 0;}
-    .case figure {margin:20px 0 14px; background:#f2f6f6; padding:clamp(15px,3vw,26px);}
-    .case figcaption {font-weight:600; margin-bottom:17px;}
-    .barrow {display:grid; grid-template-columns: minmax(0,1fr) auto; gap:4px 12px; align-items:center; margin:13px 0;}
-    .barrow span,.barrow strong {font-size:15px;}
-    .bartrack {grid-column:1/-1; background:#dce6e9; height:18px;}
-    .bar {display:block; height:100%; background:#205b7f;}
-    .bar.filtered {background:#a56855;}
-    .scale {display:flex; justify-content:space-between; font-size:12px; color:var(--body);}
-    .case table {border-collapse:collapse; width:100%; margin:20px 0; font-size:15px;}
-    .case caption {text-align:left; font-weight:600; margin-bottom:9px;}
-    .case th,.case td {padding:10px 8px; border-bottom:1px solid var(--line); text-align:right;}
-    .case th:first-child,.case td:first-child {text-align:left;}
-    .case a:not(.back) {color:var(--blue); text-decoration:underline; text-underline-offset:3px;}
-    .case .links {display:flex; flex-wrap:wrap; gap:12px 24px; margin:18px 0 0;}
-    .back {display:inline-flex; align-items:center; min-height:44px; color:var(--blue);}
-    @media(max-width:520px){.case{padding-top:24px;}.facts{grid-template-columns:1fr;gap:8px;}.fact{padding:12px 16px;}.case th,.case td{padding:8px 5px;font-size:13px;}}
-  </style>
+  <link rel="stylesheet" href="case.css">
+  <script src="analysis.js" defer></script>
 </head>
-<body id="home">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="mast wrap"><a class="brand" href="index.html">Leah Li</a><a href="index.html" class="back">← Portfolio</a></header>
-  <main id="main" class="wrap case" tabindex="-1">
-    <p class="eyebrow">Interactive report · Course project</p>
-    <h1>College Town Home Sales</h1>
-    <p class="lead">A reported $81.51 million home sale in Athens, Georgia, illustrates how unusual records can change an average and a city’s ranking.</p>
-    <div class="facts">
-      <div class="fact"><strong>35,442</strong><span>completed home sales</span></div>
-      <div class="fact"><strong>18</strong><span>cities and towns</span></div>
-      <div class="fact"><strong>11</strong><span>college campuses</span></div>
-    </div>
-    <section aria-labelledby="role"><h2 id="role">My role and approach</h2>
-      <p>I directed and tested an interactive report with ten analytical questions, charts and filters. The project uses HTML, CSS, JavaScript and SVG, with a Leaflet map. I used GitHub Copilot for coding assistance and Python for independent CSV checks.</p>
-      <p>I compared city averages using all numeric sale prices and a second scope limited to $10,000–$5 million, inclusive. I kept both scopes visible so the effect of the filter could be examined rather than hidden.</p>
-    </section>
-    <section aria-labelledby="findings"><h2 id="findings">What changed in Athens?</h2>
-      <p>Four recorded sales in Athens exceeded $5 million. With all numeric prices included, its average sale price was $491,376.90. Applying the same price filter across the cities reduced the Athens average to $455,638.72.</p>
-      <figure aria-labelledby="chart-title">
-        <figcaption id="chart-title">Athens mean sale price by price scope</figcaption>
-        <div class="barrow"><span>All numeric sale prices</span><strong>$491,377</strong><div class="bartrack" aria-hidden="true"><span class="bar" style="width:98.27538%"></span></div></div>
-        <div class="barrow"><span>$10,000–$5 million</span><strong>$455,639</strong><div class="bartrack" aria-hidden="true"><span class="bar filtered" style="width:91.127744%"></span></div></div>
-        <div class="scale" aria-hidden="true"><span>$0</span><span>$250k</span><span>$500k</span></div>
-      </figure>
-      <table><caption>City rank by mean sale price (1 = highest)</caption><thead><tr><th scope="col">City</th><th scope="col">All prices</th><th scope="col">Filtered</th></tr></thead><tbody><tr><th scope="row">Athens, GA</th><td>9</td><td>11</td></tr><tr><th scope="row">Madison, WI</th><td>10</td><td>9</td></tr><tr><th scope="row">State College, PA</th><td>11</td><td>10</td></tr></tbody></table>
-      <p>The all-price median in Athens was $370,000. For a buyer estimating the price of a typical home, the median offers a useful comparison because it is less sensitive to unusually high prices.</p>
-    </section>
-    <section aria-labelledby="source"><h2 id="source">Data and limitations</h2>
-      <p>Source: <em>College-town home sales</em>, version 1.0 (2026), University of Illinois–Deloitte Foundation Center for Business Emerging Technologies. The sales data were collected in March 2026. Reported sale values have not been independently verified against county records, so unusually high records should not be treated as confirmed errors or confirmed market transactions.</p>
-      <div class="links"><a href="https://yueli0410.github.io/college-town-home-sales/">Explore the interactive report →</a><a href="https://github.com/YUELI0410/college-town-home-sales">View code and methodology →</a></div>
-    </section>
-  </main>
-  <footer class="wrap"><span>© 2026 Leah Li</span><a href="index.html">Portfolio</a><a href="#home">Back to top ↑</a></footer>
-</body>
-</html>
+<body class="reader">
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="topline"><a href="index.html" class="signature">Leah Li</a>
+<a href="index.html#projects">← All projects</a></header>
+<main id="main" tabindex="-1">
+<article>
+<p class="tag">Individual project · Python &amp; JavaScript</p>
+<h1>College Town Home Sales</h1>
+<p class="lead">When I excluded a single $81.51 million sale, Athens, Georgia, fell from 9th to 11th by average home price. The median stayed at $370,000.</p>
+<p class="role"><strong>My role</strong> &nbsp;I directed and tested an interactive report on 35,442 home sales near 11 campuses. I then used Python to compare rankings across 18 towns with all sales included, with the largest sale removed and with a price range applied.</p>
+
+<section class="plate">
+<h2>How much does one sale matter?</h2>
+<p class="sub">Compare a city under two sets of assumptions. Rank 1 has the highest mean price.</p>
+<div class="controls">
+<label>City<select id="town"><option>Ann Arbor, MI</option><option selected>Athens, GA</option><option>Carrboro, NC</option><option>Champaign, IL</option><option>Chapel Hill, NC</option><option>Charlottesville, VA</option><option>Davis, CA</option><option>Gainesville, FL</option><option>Iowa City, IA</option><option>Lafayette, IN</option><option>Madison, WI</option><option>Middleton, WI</option><option>Newberry, FL</option><option>Pittsboro, NC</option><option>Savoy, IL</option><option>State College, PA</option><option>Urbana, IL</option><option>West Lafayette, IN</option></select></label>
+<label>Scenario<select id="scope"><option value="1">Drop the $81.51M Athens sale</option><option value="2">$10,000 to $5M in every city</option></select></label>
+</div>
+<div id="salesresult" aria-live="polite" aria-atomic="true"><table class="citytable"><thead><tr><th scope="col">Measure</th><th scope="col">All sales</th><th scope="col">Scenario</th></tr></thead><tbody><tr><th scope="row">Sales</th><td>2,814</td><td>2,813</td></tr><tr><th scope="row">Mean</th><td>$491,377</td><td>$462,575</td></tr><tr><th scope="row">Median</th><td>$370,000</td><td>$370,000</td></tr><tr><th scope="row">Rank by mean</th><td>9 of 18</td><td>11 of 18</td></tr></tbody></table>
+<p class="remark" id="salesnote">Athens loses one sale. Its mean drops by $28,802 and its rank slips from 9 to 11.</p></div>
+<p class="sub">Try Madison, WI. Its prices stay the same, but its position changes when Athens moves.</p>
+<script type="application/json" id="towns">{"Ann Arbor, MI":[[3021,1984772792,571000,6],[3021,1984772792,571000,6],[3007,1964736396,572000,6]],"Athens, GA":[[2814,1382734585,370000,9],[2813,1301224585,370000,11],[2805,1278066622,370000,11]],"Carrboro, NC":[[208,127398889,601250,7],[208,127398889,601250,7],[205,127389080,605000,7]],"Champaign, IL":[[2286,633852249,240000,17],[2286,633852249,240000,17],[2285,633844749,240000,17]],"Chapel Hill, NC":[[2716,2273609988,735000,3],[2716,2273609988,735000,3],[2705,2228444488,734000,3]],"Charlottesville, VA":[[2775,2206573025,615000,4],[2775,2206573025,615000,4],[2759,2094233025,613000,4]],"Davis, CA":[[941,919259270,889000,1],[941,919259270,889000,1],[941,919259270,889000,1]],"Gainesville, FL":[[5477,2209197729,350000,14],[5477,2209197729,350000,14],[5467,2157876408,350000,14]],"Iowa City, IA":[[1909,744002190,342000,15],[1909,744002190,342000,15],[1909,744002190,342000,15]],"Lafayette, IN":[[3057,864509398,260000,16],[3057,864509398,260000,16],[3053,864494348,260000,16]],"Madison, WI":[[5061,2414828024,421000,10],[5061,2414828024,421000,9],[5061,2414828024,421000,9]],"Middleton, WI":[[645,457495536,611000,5],[645,457495536,611000,5],[645,457495536,611000,5]],"Newberry, FL":[[152,75553061,439995,8],[152,75553061,439995,8],[152,75553061,439995,8]],"Pittsboro, NC":[[92,87810030,876985.5,2],[92,87810030,876985.5,2],[92,87810030,876985.5,2]],"Savoy, IL":[[247,103753131,402700,12],[247,103753131,402700,12],[247,103753131,402700,12]],"State College, PA":[[1351,639704113,430000,11],[1351,639704113,430000,10],[1348,639693613,430000,10]],"Urbana, IL":[[1131,278846706,229900,18],[1131,278846706,229900,18],[1131,278846706,229900,18]],"West Lafayette, IN":[[1559,649560614,379900,13],[1559,649560614,379900,13],[1559,649560614,379900,13]]}</script>
+</section>
+<section><h2>How the price limits affect the average</h2>
+<p>The report’s $10,000–$5 million filter excludes 71 sales across all 18 towns. Only three cities change rank. Athens falls from 9th to 11th, moving Madison and State College up one place each. In Athens the filter removes four high prices and five low ones, so the net effect hides two opposing movements.</p>
+<table class="salessteps"><caption>Each row starts from the full dataset. The cap keeps all sales at or below $5 million.</caption><thead><tr><th scope="col">Athens, GA</th><th scope="col">Sales</th><th scope="col">Mean</th><th scope="col">Rank</th></tr></thead><tbody><tr><th scope="row">All records</th><td>2,814</td><td>$491,377</td><td>9</td></tr><tr><th scope="row">Drop top sale</th><td>2,813</td><td>$462,575</td><td>11</td></tr><tr><th scope="row">Cap at $5M</th><td>2,810</td><td>$454,835</td><td>11</td></tr><tr><th scope="row">Full band</th><td>2,805</td><td>$455,639</td><td>11</td></tr></tbody></table>
+<p>Excluding just the largest sale lowers the mean by about <strong>$28,802</strong>, roughly 81% of the $35,738 drop under the full filter. Removing the five lowest records after applying the cap actually raises the mean by $803.</p>
+<p>For a buyer I’d start with the median and narrow the search by home size. For a market-volume report I’d investigate the $81.51 million transaction before deciding to exclude it. Price alone can’t tell me whether it was recorded incorrectly.</p>
+<details><summary>Check the arithmetic</summary><p>The full Athens total is $1,382,734,585 over 2,814 sales. Subtracting $81,510,000 and dividing by 2,813 gives $462,575.39. The full band leaves $1,278,066,622 over 2,805 sales.</p><p>Each scenario recalculates all city means before ranking. Changes use unrounded values. The filters include both endpoints and the underlying CSV is unchanged.</p></details>
+</section>
+<p><a href="https://yueli0410.github.io/college-town-home-sales/">Open the original interactive report ↗</a></p>
+<section class="refs"><h2>Sources and notes</h2><ul><li>University of Illinois–Deloitte Foundation Center for Business Emerging Technologies, <a href="https://github.com/YUELI0410/college-town-home-sales/blob/962a825f6144a72b73ded7bd7cf9c86812865185/data/college_town_home_sales.csv">College-town home sales data</a>. Version 1.0, collected in March 2026. The recorded prices have not been independently verified against county records.</li><li><a href="https://github.com/YUELI0410/college-town-home-sales">Original project and code</a>. I used GitHub Copilot for coding assistance and Leaflet for the map. The single-sale test is a portfolio extension.</li></ul></section>
+</article>
+</main>
+<nav class="endline" aria-label="Continue reading"><a href="index.html#projects">← All projects</a><a href="world-cup-hotels.html">Hotels and the 2026 World Cup →</a></nav>
+</div>
+</body></html>

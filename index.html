@@ -43,6 +43,17 @@
       .mast nav { gap:5px; }
       .mast nav a { font-size:clamp(12px,3.9vw,15px); }
     }
+  @media(min-width:921px) {
+      .project-grid .work-card,.project-grid .work-copy { display:flex; flex-direction:column; }
+      .project-grid .work-card { height:100%; }
+      .project-grid .work-copy { flex:1; }
+      .project-grid .work-copy p { margin-bottom:12px; }
+      .project-grid .work-more { margin-top:auto; }
+    }
+    @media(max-width:570px) {
+      .writing-grid .work-card {grid-template-columns:1fr;gap:12px}
+      .writing-grid .work-visual {display:none}
+    }
   </style>
   <script src="gallery.js" defer></script>
 </head>
@@ -70,7 +81,7 @@
         <div class="bio-text">
           <h1 id="name">Leah Li</h1>
           <p>I’m a master’s student in business analytics at the University of Illinois Urbana-Champaign.</p>
-          <p>My main interests are business intelligence and data visualization. I also took the photographs on this site.</p>
+          <p>I’m interested in business intelligence and data visualization. I use SQL and Python to check data quality and build interactive reports.</p>
         </div>
         <a href="#photography" class="strip" aria-label="See my photography collection">
           <img src="deer.webp" width="1440" height="1920" alt="A deer standing on pink sand by turquoise water" fetchpriority="high">
@@ -81,38 +92,38 @@
       <section id="projects" class="block" aria-labelledby="projectsTitle">
         <div class="work-heading">
           <h2 id="projectsTitle">Projects</h2>
-          <p>Three course projects in business analytics and data storytelling.</p>
+          <p>Housing, hospitality and infrastructure</p>
         </div>
         <div class="project-grid">
           <article>
             <a class="work-card" href="home-sales.html">
-              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="18" y="28" font-family="Georgia, serif" font-size="15" fill="#15354c" text-anchor="start">Athens mean sale price</text><path d="M18 38L302 38" stroke="#afc3cb" fill="none"/><text x="18" y="55" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="start">All numeric prices</text><text x="302" y="55" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="end">$491,377</text><rect x="18" y="64" width="284" height="12" fill="#d0e0e4"/><rect x="18" y="64" width="279.102136" height="12" fill="#205b7f"/><text x="18" y="110" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="start">Filtered prices</text><text x="302" y="110" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="end">$455,639</text><rect x="18" y="119" width="284" height="12" fill="#d0e0e4"/><rect x="18" y="119" width="258.802952" height="12" fill="#a66a55"/></svg></div>
+              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="18" y="30" font-family="Georgia,serif" font-size="18" text-anchor="start" fill="#15354c">Mean sale price in Athens, GA</text><path d="M18 42H302" stroke="#aec4ce"/><text x="18" y="69" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#15354c">All sales</text><text x="302" y="69" font-family="Arial,sans-serif" font-size="16" text-anchor="end" fill="#205b7f">$491,377</text><rect x="18" y="79" width="284" height="14" fill="#cddfe6"/><rect x="18" y="79" width="279.10" height="14" fill="#205b7f"/><text x="18" y="126" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#15354c">Without the top sale</text><text x="302" y="126" font-family="Arial,sans-serif" font-size="16" text-anchor="end" fill="#904a38">$462,575</text><rect x="18" y="136" width="284" height="14" fill="#cddfe6"/><rect x="18" y="136" width="262.74" height="14" fill="#904a38"/></svg></div>
               <div class="work-copy">
-                <span class="work-kind">Interactive report · Course project</span>
+                <span class="work-kind">Housing data · Python</span>
                 <h3>College Town Home Sales</h3>
-                <p>A report on 35,442 home sales across 18 college towns. An unusually high recorded sale shows how filters can change city rankings.</p>
+                <p>I recalculated average prices for 18 college towns using 35,442 sales. In Athens, one sale changed the city’s rank by two places.</p>
                 <span class="work-more">View project →</span>
               </div>
             </a>
           </article>
           <article>
             <a class="work-card" href="world-cup-hotels.html">
-              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="18" y="28" font-family="Georgia, serif" font-size="15" fill="#15354c" text-anchor="start">RevPAR growth, year over year</text><path d="M18 38L302 38" stroke="#afc3cb" fill="none"/><text x="18" y="55" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="start">U.S. host markets</text><text x="302" y="55" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="end">+18.7%</text><rect x="18" y="64" width="284" height="12" fill="#d0e0e4"/><rect x="18" y="64" width="265.54" height="12" fill="#205b7f"/><text x="18" y="110" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="start">Other U.S. markets</text><text x="302" y="110" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="end">+7.9%</text><rect x="18" y="119" width="284" height="12" fill="#d0e0e4"/><rect x="18" y="119" width="112.17999999999999" height="12" fill="#a66a55"/></svg></div>
+              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="18" y="30" font-family="Georgia,serif" font-size="18" text-anchor="start" fill="#15354c">RevPAR growth · June 11–27</text><path d="M18 42H302" stroke="#aec4ce"/><text x="18" y="69" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#15354c">U.S. host markets</text><text x="302" y="69" font-family="Arial,sans-serif" font-size="16" text-anchor="end" fill="#205b7f">+18.7%</text><rect x="18" y="79" width="284" height="14" fill="#cddfe6"/><rect x="18" y="79" width="265.54" height="14" fill="#205b7f"/><text x="18" y="126" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#15354c">Other U.S. markets</text><text x="302" y="126" font-family="Arial,sans-serif" font-size="16" text-anchor="end" fill="#904a38">+7.9%</text><rect x="18" y="136" width="284" height="14" fill="#cddfe6"/><rect x="18" y="136" width="112.18" height="14" fill="#904a38"/></svg></div>
               <div class="work-copy">
-                <span class="work-kind">Data storytelling · Team project</span>
+                <span class="work-kind">Hotel pricing · Team project</span>
                 <h3>Hotels and the 2026 World Cup</h3>
-                <p>Host-market RevPAR rose 18.7% even as room nights sold fell. My hotel analysis compares two different benchmarks.</p>
+                <p>I compared hotel rates and occupancy on match nights and surrounding dates. Revenue per available room grew 16.8 percentage points faster on match nights.</p>
                 <span class="work-more">View project →</span>
               </div>
             </a>
           </article>
           <article>
             <a class="work-card" href="data-center.html">
-              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="18" y="26" font-family="Georgia, serif" font-size="15" fill="#15354c" text-anchor="start">Power interruptions (minutes)</text><path d="M18 36L302 36" stroke="#afc3cb" fill="none"/><text x="55" y="54" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="middle">2023</text><text x="251" y="54" font-family="Arial, sans-serif" font-size="12" fill="#15354c" text-anchor="middle">2024</text><path d="M55 81 L251 122" stroke="#205b7f" stroke-width="3" fill="none"/><path d="M55 107 L251 65" stroke="#a66a55" stroke-width="3" fill="none"/><circle cx="55" cy="81" r="3.5" fill="#205b7f"/><circle cx="251" cy="122" r="3.5" fill="#205b7f"/><circle cx="55" cy="107" r="3.5" fill="#a66a55"/><circle cx="251" cy="65" r="3.5" fill="#a66a55"/><text x="48" y="76" font-family="Arial, sans-serif" font-size="11" fill="#205b7f" text-anchor="end">455.4</text><text x="48" y="122" font-family="Arial, sans-serif" font-size="11" fill="#a66a55" text-anchor="end">366.2</text><text x="259" y="60" font-family="Arial, sans-serif" font-size="11" fill="#a66a55" text-anchor="start">510.5</text><text x="259" y="136" font-family="Arial, sans-serif" font-size="11" fill="#205b7f" text-anchor="start">312.4</text><rect x="62" y="151" width="10" height="10" fill="#205b7f"/><text x="77" y="160" font-family="Arial, sans-serif" font-size="11" fill="#15354c" text-anchor="start">Indiana</text><rect x="182" y="151" width="10" height="10" fill="#a66a55"/><text x="197" y="160" font-family="Arial, sans-serif" font-size="11" fill="#15354c" text-anchor="start">Ohio</text></svg></div>
+              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="18" y="30" font-family="Georgia,serif" font-size="18" text-anchor="start" fill="#15354c">Outage minutes per customer</text><path d="M18 42H302" stroke="#aec4ce"/><text x="69" y="65" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#15354c">2023</text><text x="251" y="65" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#15354c">2024</text><path d="M69 93.49L251 133.53" stroke="#205b7f" stroke-width="3"/><circle cx="69" cy="93.49" r="4" fill="#205b7f"/><circle cx="251" cy="133.53" r="4" fill="#205b7f"/><text x="57" y="98.49" font-family="Arial,sans-serif" font-size="14" text-anchor="end" fill="#205b7f">455.4</text><text x="263" y="138.53" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#205b7f">312.4</text><rect x="43" y="153" width="10" height="10" fill="#205b7f"/><text x="60" y="164" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#15354c">Indiana</text><path d="M69 118.46L251 78.06" stroke="#904a38" stroke-width="3"/><circle cx="69" cy="118.46" r="4" fill="#904a38"/><circle cx="251" cy="78.06" r="4" fill="#904a38"/><text x="57" y="123.46" font-family="Arial,sans-serif" font-size="14" text-anchor="end" fill="#904a38">366.2</text><text x="263" y="83.06" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#904a38">510.5</text><rect x="183" y="153" width="10" height="10" fill="#904a38"/><text x="200" y="164" font-family="Arial,sans-serif" font-size="14" text-anchor="start" fill="#15354c">Ohio</text></svg></div>
               <div class="work-copy">
-                <span class="work-kind">Data integration · Team project</span>
+                <span class="work-kind">Data integration · SQL &amp; Python</span>
                 <h3>Data Center Site Selection</h3>
-                <p>A state-level stability analysis and a public-data example showing why power reliability should be evaluated across multiple years.</p>
+                <p>I validated joins across 50 states and tested how counting major outages changes the reliability comparison between Indiana and Ohio.</p>
                 <span class="work-more">View project →</span>
               </div>
             </a>
@@ -123,49 +134,49 @@
       <section id="writing" class="block" aria-labelledby="writingTitle">
         <div class="work-heading">
           <h2 id="writingTitle">Writing</h2>
-          <p>Short analytical articles on data, business and visual communication.</p>
+          <p>Sales, pricing and financial reporting</p>
         </div>
         <div class="writing-grid">
           <article>
             <a class="work-card" href="data-quality.html">
-              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="12" y="25" font-family="Arial, sans-serif" font-size="12" fill="#334f62" text-anchor="start">Revenue lost</text><text x="12" y="67" font-family="Georgia, serif" font-size="32" fill="#15354c" text-anchor="start">£123.82</text><path d="M12 78L148 78" stroke="#afc3cb" fill="none"/><text x="12" y="99" font-family="Arial, sans-serif" font-size="11" fill="#334f62" text-anchor="start">One invoice</text></svg></div>
+              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="80" y="26" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#205b7f">First row only</text><text x="80" y="73" font-family="Georgia,serif" font-size="33" text-anchor="middle" fill="#205b7f">£123.82</text><text x="80" y="100" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#15354c">revenue lost</text></svg></div>
               <div class="work-copy">
-                <span class="work-kind">Data quality</span>
+                <span class="work-kind">Data quality · SQL</span>
                 <h3>Seven Rows, One Invoice</h3>
-                <p>Why removing repeated invoice numbers can erase legitimate sales.</p>
+                <p>Three different products had the same line total of £20.34. I tested two SQL shortcuts to see how much each one understated the bill.</p>
                 <span class="work-more">Read article →</span>
               </div>
             </a>
           </article>
           <article>
             <a class="work-card" href="revenue-profit.html">
-              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="12" y="25" font-family="Arial, sans-serif" font-size="12" fill="#334f62" text-anchor="start">Operating income</text><text x="12" y="67" font-family="Georgia, serif" font-size="32" fill="#15354c" text-anchor="start">−45.7%</text><path d="M12 78L148 78" stroke="#afc3cb" fill="none"/><text x="12" y="99" font-family="Arial, sans-serif" font-size="11" fill="#334f62" text-anchor="start">FY2025 vs. FY2024</text></svg></div>
+              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="80" y="26" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#205b7f">FY 2025</text><text x="80" y="73" font-family="Georgia,serif" font-size="33" text-anchor="middle" fill="#205b7f">−45.7%</text><text x="80" y="100" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#15354c">operating income</text></svg></div>
               <div class="work-copy">
                 <span class="work-kind">Financial analysis</span>
                 <h3>Why Starbucks Earned Less on Higher Sales</h3>
-                <p>Revenue increased in fiscal 2025 while operating income fell 45.7%.</p>
+                <p>I used Starbucks’ annual report to break down a $2.47 billion decline in operating income and isolate the cost of restructuring.</p>
                 <span class="work-more">Read article →</span>
               </div>
             </a>
           </article>
           <article>
             <a class="work-card" href="discounts.html">
-              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="12" y="25" font-family="Arial, sans-serif" font-size="12" fill="#334f62" text-anchor="start">Minimum units</text><text x="12" y="67" font-family="Georgia, serif" font-size="32" fill="#15354c" text-anchor="start">148</text><path d="M12 78L148 78" stroke="#afc3cb" fill="none"/><text x="12" y="99" font-family="Arial, sans-serif" font-size="11" fill="#334f62" text-anchor="start">From 100 originally</text></svg></div>
+              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="80" y="26" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#205b7f">Revenue target</text><text x="80" y="73" font-family="Georgia,serif" font-size="33" text-anchor="middle" fill="#205b7f">148</text><text x="80" y="100" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#15354c">units needed</text></svg></div>
               <div class="work-copy">
-                <span class="work-kind">Pricing analysis</span>
+                <span class="work-kind">Pricing model</span>
                 <h3>The $80 Nintendo 3DS Price Cut</h3>
-                <p>A revenue break-even calculator explores how many extra units a price cut requires.</p>
+                <p>I built a calculator to compare two sales targets after a price cut. One preserves revenue, the other preserves total contribution.</p>
                 <span class="work-more">Read article →</span>
               </div>
             </a>
           </article>
           <article>
             <a class="work-card" href="chart-baselines.html">
-              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="12" y="18" font-family="Arial, sans-serif" font-size="11" fill="#15354c" text-anchor="start">Axis starts at 16%</text><path d="M18 93L142 93" stroke="#afc3cb" fill="none"/><rect x="37" y="77" width="30" height="16" fill="#205b7f"/><rect x="92" y="29" width="30" height="64" fill="#a66a55"/><text x="52" y="71" font-family="Arial, sans-serif" font-size="11" fill="#15354c" text-anchor="middle">16.1%</text><text x="107" y="24" font-family="Arial, sans-serif" font-size="11" fill="#15354c" text-anchor="middle">16.4%</text><text x="52" y="108" font-family="Arial, sans-serif" font-size="10" fill="#15354c" text-anchor="middle">2024</text><text x="107" y="108" font-family="Arial, sans-serif" font-size="10" fill="#15354c" text-anchor="middle">2025</text></svg></div>
+              <div class="work-visual" aria-hidden="true"><svg viewBox="0 0 160 120" focusable="false" xmlns="http://www.w3.org/2000/svg"><text x="80" y="26" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#205b7f">16% baseline</text><text x="80" y="73" font-family="Georgia,serif" font-size="33" text-anchor="middle" fill="#205b7f">4×</text><text x="80" y="100" font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#15354c">bar height</text></svg></div>
               <div class="work-copy">
                 <span class="work-kind">Data visualization</span>
                 <h3>A Bar Four Times as Tall</h3>
-                <p>Two charts show how the same 0.3-percentage-point change can look very different.</p>
+                <p>I plotted U.S. retail figures on two scales. A change of just 0.3 percentage points made one bar look four times as tall.</p>
                 <span class="work-more">Read article →</span>
               </div>
             </a>
@@ -176,7 +187,7 @@
       <section id="photography" class="block" aria-labelledby="photoTitle">
         <div class="photo-head">
           <h2 id="photoTitle">Nature Photography</h2>
-          <p>I took the first three photos by the sea and the last two by a lake.</p>
+          <p>I took these photos in Indonesia and Austria.</p>
         </div>
         <div class="photos" id="photoList">
           <a href="bay.webp">
