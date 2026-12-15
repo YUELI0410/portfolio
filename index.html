@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff6f7">
+  <meta name="description" content="Leah Li, a business analytics master’s student at the University of Illinois Urbana-Champaign. Interests include business intelligence and data visualization.">
+  <meta name="referrer" content="no-referrer">
+  <title>Leah Li · Business Analytics</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body id="home">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast wrap">
+    <a class="brand" href="#home" aria-label="Leah Li, home">
+      <svg width="65" height="44" viewBox="0 0 82 52" aria-hidden="true">
+      <circle cx="55" cy="15" r="11" fill="#d39984"/>
+      <path d="M2 33L12 28 21 15 25 19 32 12 36 16 40 10 45 16 49 15 57 25 61 24 71 30 80 33Z" fill="#183f5c"/>
+      <path d="M26 29L40 10 34 24 38 23 30 31M11 31 21 15 19 25" fill="#f3f7f7"/>
+      <path d="M6 38H75M16 43H54M26 48H41" stroke="currentColor" stroke-width="2"/>
+    </svg></a>
+    <nav aria-label="Main navigation">
+      <a href="#photography">Photography</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="email" href="mailto:yueliii0410@gmail.com" aria-label="Email Me"><svg width="19" height="16" viewBox="0 0 22 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="1" y="2" width="20" height="14" rx="1"/><path d="M2 3l9 7 9-7"/></svg><span>Email Me</span></a>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="landing" class="wrap">
+      <section id="about" class="bio" aria-labelledby="name">
+        <div class="bio-text">
+          <h1 id="name">Leah Li</h1>
+          <p>I’m a master’s student in business analytics at the University of Illinois Urbana-Champaign.</p>
+          <p>My main interests are business intelligence and data visualization. I also took the photographs on this site.</p>
+        </div>
+        <a href="#photography" class="strip" aria-label="See my photography collection">
+          <img src="deer.webp" width="1440" height="1920" alt="A deer standing on pink sand by turquoise water" fetchpriority="high">
+          <img src="pink-sand.webp" width="1440" height="1920" alt="A wave rolling onto a pink sand beach below a rocky headland" fetchpriority="high">
+        </a>
+      </section>
+
+      <section id="photography" class="block" aria-labelledby="photoTitle">
+        <div class="photo-head">
+          <h2 id="photoTitle">Nature Photography</h2>
+          <p>I took the first three photos by the sea and the last two by a lake.</p>
+        </div>
+        <div class="photos" id="photoList">
+          <a href="bay.webp">
+            <img src="bay.webp" width="1440" height="1920" alt="Mountain ridge above a curved beach and boats in a blue bay" decoding="async">
+          </a>
+          <a href="deer.webp">
+            <img src="deer.webp" width="1440" height="1920" alt="A deer standing on pink sand by turquoise water" decoding="async">
+          </a>
+          <a href="pink-sand.webp">
+            <img src="pink-sand.webp" width="1440" height="1920" alt="A wave breaking on pink sand beside a rocky headland" decoding="async">
+          </a>
+          <a href="mist.webp">
+            <img src="mist.webp" width="1080" height="1440" alt="Low clouds over a forested mountain and a green lake" decoding="async">
+          </a>
+          <a href="reflections.webp">
+            <img src="reflections.webp" width="1080" height="1440" alt="Woodland and cabins reflected in the lake" decoding="async">
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 Leah Li</span>
+    <a class="contact" href="mailto:yueliii0410@gmail.com">Email Me</a>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <dialog id="viewer" aria-label="Nature Photography">
+    <div class="viewer-top">
+      <span id="position" aria-live="polite"></span>
+      <button type="button" id="closeViewer" aria-label="Close photograph" autofocus>Close ×</button>
+    </div>
+    <div class="stage"></div>
+    <div class="viewer-bottom">
+      <button type="button" id="prev">← Previous</button>
+      <button type="button" id="next">Next →</button>
+    </div>
+  </dialog>
+</body>
+</html>
